@@ -1,0 +1,35 @@
+{
+  "skill_name": "ld-ai-workshop",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm at the LD AI workshop and just created my first AI Config in completion mode. I have an OpenAI key. Show me the minimal Python code to call it and track tokens.",
+      "expected_output": "Complete Python code showing: LDAIClient setup, completion_config() call with context and fallback, openai call using config.model.name and config.messages, tracker creation and track_tokens/track_success calls",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What's the difference between attaching a judge to a completion config via the UI vs. invoking it programmatically? When would I use each?",
+      "expected_output": "Clear explanation of both approaches: UI attachment = automatic, sampled, completion mode only, no code changes needed. Programmatic = works in agent mode too, full control over when to invoke and what to pass. Includes code example for programmatic evaluation.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm building a multi-agent support triage system with three agents: Router, Billing, and TechSupport. The Router reads the ticket and hands off to the right specialist. How do I model this in LaunchDarkly and wire it up with the OpenAI Agents SDK?",
+      "expected_output": "Complete walkthrough: create 3 agent-mode AI Configs, create an Agent Graph with Router as root and edges to Billing/TechSupport, Python code using agent_graph() and reverse_traverse() with the OpenAI Agents SDK Agent/Runner pattern.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "My tracker metrics aren't showing up in the LD monitoring dashboard even though I set up the AI SDK and I'm calling track_success(). What's wrong?",
+      "expected_output": "Diagnosis of the most common cause: tracker created once at startup instead of once per LLM call. Explain that create_tracker() must be called fresh for every generation. Also mention other potential causes (config.enabled false, no targeting rules configured).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I want to run an A/B experiment to see if a more detailed system prompt leads to more users clicking 'Copy response'. Walk me through the full setup from metric creation to reading results.",
+      "expected_output": "Step-by-step: instrument ldclient.track('copy-clicked', context) in app code, create Conversion metric in LD UI with that event key, set up 50/50 split experiment on the AI Config, start experiment, explain what the Experiments tab shows and how to read statistical significance.",
+      "files": []
+    }
+  ]
+}
